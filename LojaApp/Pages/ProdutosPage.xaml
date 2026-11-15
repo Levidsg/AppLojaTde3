@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LojaApp.Pages.ProdutosPage"
+             Title="Cadastro de Produtos">
+
+    <Grid RowDefinitions="Auto,Auto,*" Padding="16" RowSpacing="10">
+
+        <VerticalStackLayout Grid.Row="0" Spacing="8">
+            <Label x:Name="LblTitulo" Text="Novo produto" FontAttributes="Bold" FontSize="18" />
+            <Entry x:Name="EntNome" Placeholder="Nome do produto (máx. 50)" MaxLength="50" />
+            <Entry x:Name="EntTipo" Placeholder="Tipo (máx. 50)" MaxLength="50" />
+            <Entry x:Name="EntPreco" Placeholder="Preço (ex.: 19,90)" Keyboard="Numeric" />
+            <Entry x:Name="EntEstoque" Placeholder="Quantidade em estoque" Keyboard="Numeric" />
+        </VerticalStackLayout>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,*,*" ColumnSpacing="8">
+            <Button Grid.Column="0" Text="Salvar" Clicked="OnSalvarClicked" />
+            <Button Grid.Column="1" Text="Novo / Limpar" Clicked="OnLimparClicked" />
+            <Button Grid.Column="2" x:Name="BtnExcluir" Text="Excluir"
+                    BackgroundColor="Firebrick" IsEnabled="False" Clicked="OnExcluirClicked" />
+        </Grid>
+
+        <CollectionView Grid.Row="2" x:Name="ListaProdutos"
+                        SelectionMode="Single" SelectionChanged="OnSelecionado">
+            <CollectionView.EmptyView>
+                <Label Text="Nenhum produto cadastrado." HorizontalOptions="Center" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Padding="10" Margin="0,3" StrokeShape="RoundRectangle 8" Stroke="Gray">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="{Binding NomeProduto}" FontAttributes="Bold" />
+                            <Label Text="{Binding CodigoProduto, StringFormat='Código: {0}'}" FontSize="12" />
+                            <Label Text="{Binding Tipo, StringFormat='Tipo: {0}'}" FontSize="12" />
+                            <Label Text="{Binding Preco, StringFormat='Preço: R$ {0:N2}'}" FontSize="12" />
+                            <Label Text="{Binding QtdEstoque, StringFormat='Estoque: {0}'}" FontSize="12" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LojaApp.Pages.ComprasPage"
+             Title="Compras">
+
+    <Grid RowDefinitions="Auto,Auto,*" Padding="16" RowSpacing="10">
+
+        <Grid Grid.Row="0" ColumnDefinitions="*,*,*" ColumnSpacing="8">
+            <Button Grid.Column="0" Text="Nova compra" Clicked="OnNovaClicked" />
+            <Button Grid.Column="1" Text="Editar" Clicked="OnEditarClicked" />
+            <Button Grid.Column="2" Text="Excluir" BackgroundColor="Firebrick" Clicked="OnExcluirClicked" />
+        </Grid>
+
+        <Label Grid.Row="1" Text="Selecione uma compra na lista para editar ou excluir." FontSize="12" />
+
+        <CollectionView Grid.Row="2" x:Name="ListaCompras"
+                        SelectionMode="Single" SelectionChanged="OnSelecionada">
+            <CollectionView.EmptyView>
+                <Label Text="Nenhuma compra registrada." HorizontalOptions="Center" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Padding="10" Margin="0,3" StrokeShape="RoundRectangle 8" Stroke="Gray">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="{Binding CodigoCompra, StringFormat='Compra #{0}'}" FontAttributes="Bold" />
+                            <Label Text="{Binding DataCompra, StringFormat='Data: {0:dd/MM/yyyy}'}" FontSize="12" />
+                            <Label Text="{Binding NomeCliente, StringFormat='Cliente: {0}'}" FontSize="12" />
+                            <Label Text="{Binding ValorTotal, StringFormat='Total: R$ {0:N2}'}" FontSize="12" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

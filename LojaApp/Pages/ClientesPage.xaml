@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LojaApp.Pages.ClientesPage"
+             Title="Cadastro de Clientes">
+
+    <Grid RowDefinitions="Auto,Auto,*" Padding="16" RowSpacing="10">
+
+        <VerticalStackLayout Grid.Row="0" Spacing="8">
+            <Label x:Name="LblTitulo" Text="Novo cliente" FontAttributes="Bold" FontSize="18" />
+            <Entry x:Name="EntNome" Placeholder="Nome (máx. 50 caracteres)" MaxLength="50" />
+            <Entry x:Name="EntRg" Placeholder="RG (somente números, até 10 dígitos)" Keyboard="Numeric" MaxLength="10" />
+            <Entry x:Name="EntTelefone" Placeholder="Telefone com DDD" Keyboard="Telephone" MaxLength="15" />
+        </VerticalStackLayout>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,*,*" ColumnSpacing="8">
+            <Button Grid.Column="0" Text="Salvar" Clicked="OnSalvarClicked" />
+            <Button Grid.Column="1" Text="Novo / Limpar" Clicked="OnLimparClicked" />
+            <Button Grid.Column="2" x:Name="BtnExcluir" Text="Excluir"
+                    BackgroundColor="Firebrick" IsEnabled="False" Clicked="OnExcluirClicked" />
+        </Grid>
+
+        <CollectionView Grid.Row="2" x:Name="ListaClientes"
+                        SelectionMode="Single" SelectionChanged="OnSelecionado">
+            <CollectionView.EmptyView>
+                <Label Text="Nenhum cliente cadastrado." HorizontalOptions="Center" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Padding="10" Margin="0,3" StrokeShape="RoundRectangle 8" Stroke="Gray">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="{Binding Nome}" FontAttributes="Bold" />
+                            <Label Text="{Binding CodigoCliente, StringFormat='Código: {0}'}" FontSize="12" />
+                            <Label Text="{Binding RG, StringFormat='RG: {0}'}" FontSize="12" />
+                            <Label Text="{Binding Telefone, StringFormat='Telefone: {0}'}" FontSize="12" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

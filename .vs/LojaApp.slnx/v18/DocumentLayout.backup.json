@@ -1,0 +1,45 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Levi\\Desktop\\LojaApp\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{B9EF4A3C-F61A-A968-AE49-993BE96B567C}|LojaApp\\LojaApp.csproj|c:\\users\\levi\\desktop\\lojaapp\\lojaapp\\lojaapp.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{B9EF4A3C-F61A-A968-AE49-993BE96B567C}|LojaApp\\LojaApp.csproj|solutionrelative:lojaapp\\lojaapp.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{25f7e850-ffa1-11d0-b63f-00a0c922e851}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "LojaApp.csproj",
+              "DocumentMoniker": "C:\\Users\\Levi\\Desktop\\LojaApp\\LojaApp\\LojaApp.csproj",
+              "RelativeDocumentMoniker": "LojaApp\\LojaApp.csproj",
+              "ToolTip": "C:\\Users\\Levi\\Desktop\\LojaApp\\LojaApp\\LojaApp.csproj",
+              "RelativeToolTip": "LojaApp\\LojaApp.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-11-15T14:46:24.061Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
